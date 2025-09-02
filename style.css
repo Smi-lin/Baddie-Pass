@@ -1,0 +1,72 @@
+:root{
+    --bg-1: #ffeef8; /* pale pink */
+    --bg-2: #fff6ff; /* pale lavender */
+    --card-bg: rgba(255,255,255,0.9);
+    --accent: #ff4da6; /* hot pink */
+    --accent-2: #a86bff; /* violet */
+    --muted: #6b6b6b;
+    --glass-shadow: 0 8px 30px rgba(168,107,255,0.12);
+    --radius: 18px;
+    --glass-border: rgba(255,255,255,0.6);
+  }
+  
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(135deg,var(--bg-1) 0%, var(--bg-2) 100%);
+    display:flex;align-items:center;justify-content:center;padding:32px;color:#222;
+  }
+  
+  .page{width:100%;max-width:420px}
+  
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.82));
+    border-radius:var(--radius);
+    padding:24px;
+    box-shadow: var(--glass-shadow);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(6px) saturate(120%);
+  }
+  
+  .card__header{ text-align:center;margin-bottom:12px }
+  .brand{
+    font-size:1.6rem;
+    color: #3b0b3b; /* deep plum */
+    letter-spacing:0.6px;
+  }
+  .tagline{ color:var(--muted); font-size:0.92rem; margin-top:6px }
+  
+  .controls{ display:flex;flex-direction:column; gap:10px; margin-top:8px }
+  label{ font-size:0.86rem; color:#5a374f }
+  input[type=number], select, input[type=text]{
+    width:100%; padding:12px 14px; border-radius:12px; border:none; font-size:0.98rem;
+    background: linear-gradient(180deg, #fff, #fffaf6);
+    box-shadow: 0 6px 18px rgba(163,81,138,0.06) inset;
+  }
+  
+  .actions{ display:flex; gap:10px; margin-top:4px }
+  .btn{ flex:1; padding:10px 12px; border-radius:12px; font-weight:600; cursor:pointer; border:2px solid transparent; }
+  .btn--primary{
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color:white; box-shadow: 0 8px 18px rgba(255,77,166,0.18);
+  }
+  .btn--primary:active{ transform:translateY(1px) }
+  
+  .btn--outline{
+    background:transparent; color:var(--accent-2); border:2px dashed rgba(168,107,255,0.18);
+  }
+  
+  .output{ margin-top:14px; display:flex;flex-direction:column; gap:8px }
+  #passwordOutput{ padding:12px 14px; border-radius:12px; font-weight:600; color:#2b0b2b; font-size:0.98rem; }
+  .meter{ height:10px; background: rgba(0,0,0,0.06); border-radius:999px; overflow:hidden }
+  .meter__fill{ height:100%; width:0%; transition:width 300ms ease, background 300ms ease }
+  .strengthLabel{ font-size:0.85rem; color:var(--muted); text-align:right }
+  
+  .card__footer{ text-align:center; margin-top:12px; color:var(--muted) }
+  
+  /* Responsive tweaks */
+  @media (max-width:420px){
+    .card{ padding:18px }
+    .brand{ font-size:1.4rem }
+  }
