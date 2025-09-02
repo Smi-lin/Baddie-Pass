@@ -11,7 +11,7 @@ function secureRandomInt(max) {
       globalThis.crypto &&
       typeof globalThis.crypto.getRandomValues === "function"
     ) {
-      const range = 4294967296; // 2^32
+      const range = 4294967296; 
       const uint32 = globalThis.crypto.getRandomValues(new Uint32Array(1))[0];
       return Math.floor((uint32 / range) * max);
     }
@@ -27,9 +27,9 @@ function secureRandomInt(max) {
       const bytes = nodeCrypto.randomBytes(4).readUInt32BE(0);
       return Math.floor((bytes / 0xffffffff) * max);
     }
-  } catch (e) {} // fallthrough
+  } catch (e) {} 
 
-  // Final fallback (not crypto-secure): OK for tests
+
   return Math.floor(Math.random() * max);
 }
 
